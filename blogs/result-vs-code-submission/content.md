@@ -1,5 +1,7 @@
 When you organize a machine learning challenge, one of the first design decisions is what participants actually send you. Either they upload the predictions of their model, or they upload the model itself and you run it. Platforms such as Kaggle, CodaLab Competitions, EvalAI or Codabench support both, and both are widely used. Each format has its place, and the right choice depends on what you expect from your challenge.
 
+In this post, we'll look at what each format makes possible, what it costs, and how to pick the right one. If you are in a hurry, a table at the end of the post sums it all up.
+
 ![Result submission vs code submission](thumbnail.jpg)
 
 ## Two ways of submitting
@@ -8,7 +10,15 @@ The main difference between the two formats is where the model is executed.
 
 With **result submission**, the organizers release the test inputs but keep the labels. Participants run their model on their own machines and upload a file of predictions, typically a CSV.
 
+![Result submission on Codabench](competition-design-result-submission.png)
+
+*Result submission on Codabench: participants download the public input data, run their model locally, and submit their predictions. Only the scoring program runs on the platform.*
+
 With **code submission**, participants upload a program and the platform runs it on the organizer's infrastructure. It can be a trained model that is only used for inference (this is what people often call *model submission*), or the full pipeline including training, as in AutoML challenges. In settings such as reinforcement learning, the submission is an agent that interacts with an environment, like the power grid controllers of the L2RPN challenges.
+
+![Code submission on Codabench](competition-design-code-submission.png)
+
+*Code submission on Codabench: the participant's model is run by the ingestion program inside a worker, and its predictions are passed to the scoring program. The input data stays on the backend.*
 
 ## The case for result submission
 
